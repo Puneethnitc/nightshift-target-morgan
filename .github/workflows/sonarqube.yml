@@ -14,17 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out with full history
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
 
-      - name: Install dependencies without lifecycle scripts
-        run: npm install --ignore-scripts
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
 
       - name: Run tests
         run: npm test
@@ -33,7 +33,7 @@ jobs:
         run: npm run lint
 
       - name: Analyze with SonarQube Cloud and wait for the quality gate
-        uses: SonarSource/sonarqube-scan-action@v7
+        uses: SonarSource/sonarqube-scan-action@59db25f34e16620e48ab4bb9e4a5dce155cb5432 # v8.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
