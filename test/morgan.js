@@ -1050,7 +1050,7 @@ describe('morgan()', function () {
         var cb = after(2, function (err, res, line) {
           if (err) return done(err)
           var end = Date.now()
-          var ms = parseFloat(line)
+          var ms = Number.parseFloat(line)
           assert(ms > 0)
           assert(ms < end - start + 1)
           done()
